@@ -1,0 +1,42 @@
+[
+  {
+    "version": "0.1.3-beta",
+    "date": "19/11/2026",
+    "changelogs": [
+      "Added ingame user customizations",
+      "Added friend search and player lookup",
+      "Added Load CSS from URL",
+      "Added files tab",
+      "Made screenshots save to a folder",
+      "Fixed room presets",
+      "Overhauled client menu style to be less of a 1:1 OneClient copy"
+    ]
+  },
+  {
+    "version": "0.1.2-beta",
+    "date": "19/11/2026",
+    "changelogs": [
+      "Added Weapon Mods (offset, scale etc.)",
+      "Added customizable inspects",
+      "Added export, import and reset settings",
+      "Fixed Discord Login",
+      "Fixed visual bug in Auto Updater",
+      "Noticeable performance increase"
+    ]
+  },
+  {
+    "version": "0.1.1-beta",
+    "date": "13/11/2026",
+    "changelogs": [
+      "Added Room Creation Presets",
+      "Attempts to improve performance"
+    ]
+  },
+  {
+    "version": "0.1.0-beta",
+    "date": "5/11/2026",
+    "changelogs": [
+      "Beta Release"
+    ]
+  }
+]

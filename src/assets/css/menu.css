@@ -1,0 +1,1479 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+.fab,
+.fas,
+.helium-menu i {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+}
+
+@keyframes notice {
+  from {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  to {
+    background: rgb(255, 65, 0, .4);
+    box-shadow: 0 0 30px rgb(255, 65, 0, .7);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tab-out {
+  to {
+    opacity: 0;
+    transform: translateX(-300px);
+  }
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateX(300px);
+  }
+}
+
+@keyframes helium-modal-in {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes checkbox-on {
+  0% {
+    left: 0.125rem;
+  }
+
+  90% {
+    left: 1.75rem;
+  }
+
+  100% {
+    left: 1.625rem;
+  }
+}
+
+@property --confirm-p {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.helium-menu {
+  position: absolute;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  contain: paint;
+  zoom: var(--zoom);
+}
+
+.helium-menu[data-active="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.helium-menu[data-active="true"] .menu {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.helium-menu[data-theme="glass"] {
+  --black: 0, 0, 0;
+  --text: 213, 219, 255;
+  --text-inactive: 157, 164, 196;
+  --dark: 39, 39, 39;
+  --border: 52, 60, 70;
+  --danger: 255, 86, 120;
+  --surface: 120, 120, 120, 0.2;
+  --surface-dark: 17, 24, 33;
+
+  --border-radius: 16px;
+}
+
+.helium-menu .restart-now {
+  position: absolute;
+  display: none;
+  gap: 0.5rem;
+  bottom: 0.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.helium-menu .restart-now #restart {
+  text-decoration: underline;
+  color: rgb(var(--danger));
+  cursor: pointer;
+}
+
+.helium-menu .version {
+  color: gray;
+  text-transform: none;
+  font-size: 12px;
+}
+
+.helium-menu #state {
+  color: red;
+  text-transform: none;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  font-size: 0.4em;
+}
+
+.helium-menu .wrapper.button {
+  padding: 0.5rem;
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--text), .3);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.helium-menu .wrapper.button.filled {
+  background: rgb(var(--accent));
+}
+
+.helium-menu .wrapper.button.empty {
+  background: transparent;
+  border: 2px solid transparent;
+  color: rgb(var(--text-inactive));
+}
+
+.helium-menu .wrapper.button.empty:hover {
+  color: rgb(var(--text));
+}
+
+.menu {
+  width: 1250px;
+  height: 750px;
+  top: 50%;
+  left: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.95);
+  opacity: 0;
+  z-index: 999;
+  border: 2px solid rgb(var(--border));
+  border-radius: 24px;
+  color: rgb(var(--text));
+  font-weight: 400;
+
+  font-family: "Poppins", sans-serif;
+}
+
+.helium-menu select {
+  cursor: pointer;
+  appearance: base;
+}
+
+.helium-menu option {
+  background: rgb(22, 24, 28);
+}
+
+.helium-menu .keybind,
+.helium-menu select,
+.helium-menu input[type="number"],
+.helium-menu input[type="text"] {
+  background: rgb(var(--surface));
+  border: 2px solid rgb(var(--border));
+  height: 32px;
+  outline: none;
+  caret-color: rgb(var(--text));
+  color: rgb(var(--text));
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  position: relative;
+  transition: border 0.2s;
+}
+
+.helium-menu input[type="number"] {
+  width: 80px;
+}
+
+.helium-menu input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  opacity: 0.3;
+  background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='16' fill='white'><path d='M5 0L10 6H0zM5 16L0 10h10z'/></svg>") center / 10px 16px no-repeat;
+  width: 14px;
+  transition: 0.2s;
+}
+
+.helium-menu input[type="number"]::-webkit-inner-spin-button:hover {
+  opacity: 0.6;
+}
+
+.helium-menu input[type="color"]+input[type="text"] {
+  width: 6.5rem;
+}
+
+.helium-menu input[type="color"] {
+  background: none;
+  border: none;
+  outline: none;
+  width: 44px;
+  height: 42px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.helium-menu input[type="color"]::-webkit-color-swatch {
+  border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgb(var(--border));
+  transform: translateY(-1px);
+}
+
+.helium-menu .keybind {
+  cursor: pointer;
+  color: rgb(var(--text-inactive));
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.helium-menu .keybind:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .keybind.active {
+  border: 2px dotted rgb(var(--text-inactive));
+  color: rgb(var(--text));
+  pointer-events: none;
+}
+
+.helium-menu .clear-keybind {
+  margin-right: 1rem;
+}
+
+.helium-menu .header {
+  color: rgb(var(--accent));
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 2rem;
+  padding: 1.25rem;
+}
+
+.helium-menu .tabs {
+  width: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.helium-menu .tab-group {
+  flex: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.helium-menu .tab {
+  width: auto;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+  border-radius: 12px;
+  transition: box-shadow 0.2s, color 0.2s, background 0.2s;
+  display: grid;
+  box-shadow: inset 0 0 0 2px rgb(var(--border), 0);
+  align-items: center;
+  grid-template-columns: 20px 1fr;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: rgb(var(--text-inactive));
+}
+
+.helium-menu .tab path {
+  color: rgb(var(--text-inactive));
+  transition: 0.2s;
+}
+
+.helium-menu .tab.active {
+  box-shadow: inset 0 0 0 2px rgb(var(--border), .6);
+  background: rgb(var(--accent), .6);
+  color: rgb(var(--text));
+  transition: none;
+  pointer-events: none;
+}
+
+.helium-menu .tab:hover {
+  box-shadow: inset 0 0 0 2px rgb(var(--border), .6);
+  color: rgb(var(--text));
+}
+
+.helium-menu .tab:hover path,
+.helium-menu .tab.active path {
+  color: rgb(var(--text));
+}
+
+.helium-menu .tab-title {
+  font-size: 0.8em;
+}
+
+.helium-menu #client-settings {
+  color: rgb(var(--text-inactive));
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.helium-menu #client-settings:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .settings {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+.helium-menu .settings .setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  width: 100%;
+  height: 48px;
+  border-radius: 8px;
+  color: rgb(var(--text));
+}
+
+.helium-menu .settings .setting>.wrapper {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.helium-menu .settings-btns {
+  display: flex;
+  color: rgb(var(--text-inactive));
+  align-items: flex-end;
+  gap: 0.5rem;
+  font-size: 0.9em;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+.helium-menu .settings-btns .button {
+  justify-content: center;
+  flex: 1;
+}
+
+.helium-menu .settings-btns .button:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .update {
+  margin-left: auto;
+  color: rgb(var(--text-inactive));
+  padding: 6px;
+  border-radius: 4px;
+  opacity: 0.5;
+  transition: color 0.2s;
+}
+
+.helium-menu .update.available {
+  animation: 1.3s notice infinite ease alternate-reverse;
+  opacity: 1;
+  cursor: pointer;
+}
+
+.helium-menu .update.available:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .update.available path {
+  color: rgb(152, 255, 0);
+}
+
+.helium-menu .main {
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  border-radius: 22px;
+}
+
+.helium-menu .no-results {
+  color: gray;
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 64px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-top: 64px;
+  pointer-events: none;
+}
+
+.helium-menu .search-hidden {
+  display: none !important;
+}
+
+.menu-tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  padding: 4px 8px;
+  background: rgb(20, 22, 28, .95);
+  color: #fff;
+  font-size: 13px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.helium-menu .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+.helium-menu .search {
+  color: gray !important;
+  padding: 0.5rem 0.5rem 0.5rem 1.8rem !important;
+}
+
+.helium-menu .search:focus {
+  border: 2px solid rgb(var(--text-inactive));
+}
+
+.helium-menu .search-glass {
+  position: absolute;
+  left: 8px;
+  pointer-events: none;
+}
+
+.helium-menu .search-glass path {
+  color: gray;
+}
+
+.helium-menu .wrapper {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  position: relative;
+}
+
+.helium-menu .wrapper[data-requires] {
+  transition: 0.2s;
+}
+
+.helium-menu .wrapper.column {
+  flex-direction: column !important;
+}
+
+.helium-menu .wrapper.row {
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+.helium-menu .wrapper.spaced {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.helium-menu .wrapper.range {
+  padding: 0;
+  gap: 1rem;
+}
+
+.helium-menu .wrapper.color input {
+  text-transform: uppercase;
+}
+
+
+.helium-menu .wrapper.color input[type="color"] {
+  transform: translateY(-1px)
+}
+
+.helium-menu .wrapper.valid:before,
+.helium-menu .wrapper.invalid:before {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: -1.5rem;
+  font-weight: bold;
+}
+
+.helium-menu .wrapper.valid:before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234caf50' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.helium-menu .wrapper.invalid:before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f44336' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.helium-menu .wrapper.button:not(.confirm) {
+  transition: 0.2s;
+}
+
+.helium-menu .wrapper.button:not(.confirm):hover:active {
+  opacity: 0.7;
+  transform: translateY(2px);
+}
+
+.helium-menu .wrapper.experimental span:not(.description):after {
+  content: "EXPERIMENTAL";
+  font-weight: 600;
+  font-size: 0.75em;
+  margin-left: 0.5rem;
+  color: rgb(160, 185, 145);
+  background: rgb(160, 185, 145, 0.1);
+  padding: 0.15rem 0.3rem;
+  border-radius: 4px;
+}
+
+.helium-menu .title {
+  font-size: 24px;
+}
+
+.helium-menu svg.button {
+  padding: 6px;
+  transition: background 0.2s, transform 0.2s, opacity 0.2s, color 0.2s;
+  border-radius: 4px;
+  color: rgb(var(--text-inactive));
+  cursor: pointer;
+}
+
+.helium-menu svg.button:hover {
+  color: rgb(var(--text));
+  background: rgb(var(--surface));
+}
+
+.helium-menu .navigate {
+  cursor: pointer;
+}
+
+.helium-menu .options {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 128px);
+  overflow-y: scroll;
+  flex-direction: column;
+  border: 1.5rem solid transparent;
+  padding: 2px 1rem 0 1rem;
+  gap: 3rem;
+}
+
+.helium-menu .options::-webkit-scrollbar {
+  background: none;
+}
+
+.helium-menu .options::-webkit-scrollbar-thumb {
+  border-radius: 16px;
+  background: rgb(var(--text-inactive), 0.3);
+  right: 0.8rem;
+}
+
+.helium-menu .options::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--text), 0.3);
+}
+
+.helium-menu .options.active,
+.helium-menu .options.fade-in,
+.helium-menu .options.fade-out {
+  display: flex;
+}
+
+.helium-menu .options.fade-out::-webkit-scrollbar {
+  display: none;
+}
+
+.helium-menu .option-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.8rem;
+}
+
+.helium-menu .option-group .title {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(var(--text-inactive));
+  transition: color 0.2s;
+}
+
+.helium-menu .option-group.dropdown .title:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .top {
+  align-items: center;
+  width: 100%;
+  font-weight: 500;
+}
+
+.helium-menu .top>svg {
+  color: gray;
+  pointer-events: none;
+}
+
+.helium-menu .option .top svg {
+  zoom: 0.78;
+}
+
+.helium-menu textarea {
+  height: 180px;
+  width: 100%;
+  background: rgb(var(--surface));
+  outline: none;
+  color: rgb(var(--text));
+  border-radius: 8px;
+  padding: 0.5rem;
+  border: 2px solid rgb(var(--border));
+  resize: none;
+  margin-bottom: 0.2rem;
+  margin-top: 0.2rem;
+  transform: scaleY(1);
+  transform-origin: top;
+  transition: height 0.2s, margin 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+.helium-menu .option.dropdown textarea.open {
+  transform: scaleY(0);
+  height: 0;
+  margin-bottom: -2rem;
+  pointer-events: none;
+}
+
+.helium-menu .option.dropdown {
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0.5rem;
+}
+
+.helium-menu .option.large {
+  flex-direction: column;
+  padding: 12px 1rem !important;
+  height: unset !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0.5rem;
+}
+
+.dropdown svg {
+  transform: rotate(-90deg);
+  transition: 0.2s;
+}
+
+.dropdown.active svg {
+  transform: rotate(0deg);
+}
+
+.helium-menu .theme,
+.helium-menu .option {
+  background: rgb(var(--surface));
+  position: relative;
+  width: 100%;
+  height: 64px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  opacity: 1;
+  transform: translateY(0);
+  transform-origin: top;
+  transition: opacity 0.2s, transform 0.2s, margin 0.2s;
+  margin-bottom: 0;
+}
+
+.helium-menu .option {
+  padding: 0 1rem;
+}
+
+.helium-menu .option.dragover {
+  opacity: 0.6;
+}
+
+.theme:after,
+.helium-menu .option:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: -2px;
+  padding: 2px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgb(68, 77, 87), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.helium-menu .option.open {
+  opacity: 0;
+  transform: translateY(-4px);
+  margin-bottom: -4.8rem;
+}
+
+.helium-menu .option.large.open {
+  height: 64px !important;
+}
+
+.helium-menu .option.button {
+  background: none;
+  border: 2px solid rgb(var(--border));
+}
+
+.helium-menu .option.button:after {
+  content: none;
+}
+
+.helium-menu .force-disabled,
+.helium-menu .disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.helium-menu .option .wrapper {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.helium-menu .option .hover {
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.helium-menu .option:hover .hover {
+  opacity: 1;
+}
+
+.helium-menu .description {
+  color: gray;
+  font-size: 0.8em;
+}
+
+.helium-menu .checkbox {
+  position: relative;
+  display: inline-block;
+  width: 3rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.helium-menu .checkbox input {
+  display: none;
+}
+
+.helium-menu .checkbox label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgb(var(--border));
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background 0.3s, border 0.3s;
+}
+
+.helium-menu .checkbox input:checked+label {
+  background: rgb(var(--accent));
+  border: 2px solid transparent;
+}
+
+.helium-menu .checkbox label:after {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  transform: scale(0.75) translate(0, -50%);
+  background: rgb(var(--text-inactive));
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1), background 0.3s, top 0.3s;
+}
+
+.helium-menu .checkbox:active input:checked+label:after {
+  transform: scale(1.25) translate(1.2rem, -40%);
+}
+
+.helium-menu .checkbox:active label:after {
+  transform: scale(1.25) translate(0, -30%);
+}
+
+.helium-menu .checkbox input:checked+label:after {
+  transform: scale(1) translate(1.5rem, -50%);
+  background: white;
+  top: 50%;
+}
+
+.helium-menu .checkbox label:before {
+  content: "Off";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: -2rem;
+  color: gray;
+  font-size: 0.8em;
+}
+
+.helium-menu .checkbox input:checked+label:before {
+  content: "On";
+}
+
+.menu input[type="range"] {
+  appearance: none;
+  background: transparent;
+  outline: none;
+  position: relative;
+  height: 12px;
+}
+
+.menu input[type="range"]:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgb(var(--accent));
+  border-radius: 8px 0 0 8px;
+  height: 4px;
+  width: max(0px, calc((100% - 4px) * var(--v) / 100 + 4px / 2 - 6px));
+}
+
+.menu input[type="range"]:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  right: 0;
+  left: calc((100% - 4px) * var(--v) / 100 + 4px / 2 + 6px);
+  background: #3f4759;
+  border-radius: 0 8px 8px 0;
+}
+
+.menu input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  background: rgb(var(--accent));
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.menu input[type="range"]::-webkit-slider-thumb:active {
+  transform: scaleX(0.5);
+}
+
+.helium-menu .theme {
+  width: 100%;
+  height: 128px;
+  position: relative;
+  justify-content: center;
+  font-size: 1.7em;
+  font-weight: 700;
+  color: rgb(var(--text-inactive));
+  transition: border 0.2s, color 0.2s;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 0 rgb(var(--accent));
+}
+
+.helium-menu .theme:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .theme.active {
+  box-shadow: inset 0 0 0 4px rgb(var(--accent));
+  color: rgb(var(--text));
+  transform: translateY(-2px);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.helium-menu .theme.active:after {
+  display: none;
+}
+
+.helium-menu .confirm {
+  position: relative;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.helium-menu .confirm:after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  padding: 2px;
+  border-radius: 6px;
+  background: conic-gradient(rgb(255, 255, 255, .7) var(--confirm-p), transparent 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: --confirm-p 0.2s ease-out, opacity 0.15s;
+}
+
+.helium-menu .confirm.holding:after {
+  --confirm-p: 360deg;
+  opacity: 1;
+  transition: --confirm-p 1s linear, opacity 0.1s;
+}
+
+.helium-menu .confirm.confirmed:after {
+  --confirm-p: 360deg;
+  background: conic-gradient(rgb(130, 255, 0, .7) var(--confirm-p), transparent 0);
+  opacity: 1;
+}
+
+.helium-menu .confirm.confirmed {
+  opacity: 0.7;
+  transform: translateY(2px);
+}
+
+.helium-modal-backdrop {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  z-index: 9998;
+  background: rgb(0, 0, 0, .5);
+  backdrop-filter: blur(2px);
+  opacity: 1;
+}
+
+.helium-modal {
+  position: absolute;
+  display: flex;
+  z-index: 9999;
+  width: auto;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  background: rgb(39, 41, 46);
+  color: white;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid rgb(var(--border));
+  transition: 0.2s;
+}
+
+.helium-menu #btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.helium-menu .helium-modal #back-modal {
+  color: rgb(var(--text-inactive));
+}
+
+.helium-menu .helium-modal #back-modal:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .helium-modal #back-modal,
+.helium-menu .helium-modal .wrapper#close-modal {
+  background: transparent;
+}
+
+.helium-menu #update-modal {
+  padding: 0;
+  gap: 0;
+  width: 640px;
+}
+
+.helium-menu #update-modal>.wrapper {
+  padding: 1rem;
+}
+
+.helium-menu .helium-modal>*:not(:first-child) {
+  border-top: 2px solid rgb(var(--border));
+}
+
+.helium-menu .helium-modal .header {
+  padding: 0;
+  padding-bottom: 1rem;
+  font-size: 1.5rem;
+  color: rgb(var(--text));
+}
+
+.helium-menu .helium-modal .content {
+  padding: 1rem 0 !important;
+  gap: 0 !important;
+  justify-content: flex-start !important;
+}
+
+.helium-menu #update-modal .content {
+  padding: 0 !important;
+  background: rgb(22, 24, 28);
+}
+
+.helium-menu .helium-modal>.footer {
+  padding-top: 1rem;
+}
+
+.helium-menu .helium-modal .footer span {
+  color: rgb(178, 120, 62);
+  font-size: 0.9em;
+}
+
+.helium-menu #update-modal .changelog {
+  padding: 0.8rem 1.2rem;
+  width: 100%;
+  color: rgb(var(--text));
+}
+
+.helium-menu #update-modal .changelog .wrapper {
+  margin-bottom: 0.5rem;
+  font-size: 1.2em;
+}
+
+.helium-menu #update-modal #date {
+  color: gray;
+}
+
+.helium-menu #update-modal .change:before {
+  content: "•";
+  margin-right: 4px
+}
+
+.helium-menu #update-installing-modal {
+  width: 530px;
+}
+
+.helium-menu #update-installing-modal>* {
+  border-top: none;
+}
+
+.helium-menu .helium-modal #info {
+  color: rgb(var(--text));
+  text-align: center;
+  white-space: pre-line;
+}
+
+.helium-menu #update-installing-modal .progress {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, rgb(var(--accent)) 0%, transparent 0%);
+  border-radius: 16px;
+  position: relative;
+  margin: 1rem 0;
+}
+
+.helium-menu #update-installing-modal .progress:after {
+  position: absolute;
+  content: "";
+  width: calc(100% + 4px);
+  height: 12px;
+  border-radius: 16px;
+  top: -2px;
+  left: -2px;
+  z-index: -1;
+  background: rgb(255, 255, 255, .4);
+}
+
+.helium-menu #css-list>div {
+  opacity: 1;
+  transition: 0.2s;
+  transform-origin: top;
+}
+
+.helium-menu #css-list .gone {
+  opacity: 0;
+  transform: scaleY(0);
+  pointer-events: none;
+  margin-bottom: -76px;
+}
+
+.helium-menu #add-css {
+  justify-content: center;
+  color: rgb(var(--text-inactive));
+  border: 2px dashed rgb(var(--border));
+  transition: 0.2s;
+  cursor: pointer;
+  flex-direction: column;
+  border-radius: 24px;
+  height: 192px;
+  flex-shrink: 0;
+}
+
+.helium-menu #add-css:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu #add-css svg {
+  margin-bottom: 0.5rem;
+  color: rgb(var(--accent));
+}
+
+.helium-menu #open-css-folder {
+  color: rgb(var(--text-inactive));
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.open-css {
+  color: rgb(var(--text-inactive));
+  cursor: pointer;
+  margin-right: 1rem;
+}
+
+.helium-menu #open-css-folder:hover,
+.helium-menu .open-css:hover {
+  color: rgb(var(--text));
+}
+
+.helium-menu .delete-css {
+  margin-left: 0.5rem;
+  padding: 0 !important;
+}
+
+.helium-menu .delete-css svg:hover {
+  color: rgb(var(--danger)) !important;
+}
+
+.helium-menu .fx {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 1rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.helium-menu .fx-side,
+.helium-menu .fx-main {
+  border: 2px solid rgb(var(--border));
+  border-radius: 16px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.helium-menu .fx-head,
+.helium-menu .folder .top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 58px;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: rgb(var(--surface));
+  border-radius: 14px 14px 0 0;
+}
+
+.helium-menu .fx-head {
+  justify-content: space-between;
+}
+
+.helium-menu .fx-head .button,
+.helium-menu .folder .top .button {
+  border-radius: 8px;
+}
+
+.helium-menu .fx-list {
+  padding: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+}
+
+.helium-menu .fx-folder {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  color: rgb(var(--text-inactive));
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.helium-menu .fx-folder:hover,
+.helium-menu .fx-folder.active {
+  color: rgb(var(--text));
+  background: rgb(var(--surface));
+}
+
+.helium-menu .fx-folder.active {
+  border-color: rgb(var(--accent), 0.7);
+}
+
+.helium-menu .fx-folder svg {
+  flex-shrink: 0;
+}
+
+.helium-menu .fx-folder .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helium-menu .fx-folder .count {
+  margin-left: auto;
+  font-size: 0.8em;
+  color: gray;
+}
+
+.helium-menu .folder {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.helium-menu .folder.active {
+  display: flex;
+}
+
+.helium-menu .folder .top input[type="text"] {
+  margin-right: auto;
+  background: transparent;
+  border-color: transparent;
+  font-size: 1.1rem;
+  font-weight: 500;
+  font-family: inherit;
+  height: 40px;
+}
+
+.helium-menu .folder .top input[type="text"]:hover,
+.helium-menu .folder .top input[type="text"]:focus {
+  border-color: rgb(var(--border));
+}
+
+.helium-menu .files {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 200px);
+  grid-auto-rows: max-content;
+  gap: 1rem;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.helium-menu .files:after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 1px;
+}
+
+.helium-menu .fx-list::-webkit-scrollbar,
+.helium-menu .files::-webkit-scrollbar {
+  background: none;
+  width: 10px;
+}
+
+.helium-menu .fx-list::-webkit-scrollbar-thumb,
+.helium-menu .files::-webkit-scrollbar-thumb {
+  border-radius: 16px;
+  background: rgb(var(--text-inactive), 0.3);
+}
+
+.helium-menu .file {
+  display: block;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: border 0.2s, transform 0.2s;
+  content-visibility: auto;
+  contain-intrinsic-size: 200px 154px;
+}
+
+.helium-menu .options.active .folder.active .file {
+  animation: fade-in 0.25s;
+}
+
+.helium-menu .file:after {
+  content: none;
+}
+
+.helium-menu .file:hover {
+  border-color: rgb(var(--border));
+}
+
+.helium-menu .file .preview {
+  position: relative;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--text-inactive));
+}
+
+.helium-menu #image-modal {
+  border-radius: 24px;
+}
+
+.helium-menu #image-modal img {
+  max-width: 80vw;
+  max-height: 80vh;
+  border-radius: 8px;
+}
+
+.helium-menu #image-modal #close-modal {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  border: none;
+  border-radius: 4px;
+  background: rgb(var(--surface-dark), .85);
+}
+
+.helium-menu #image-modal .description {
+  padding-top: 0.6rem;
+  border: none;
+  text-align: center;
+  color: rgb(var(--text))
+}
+
+.helium-menu .file .img-preview {
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.helium-menu .sound-preview {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 30px;
+  height: 30px;
+  padding: 0 0 0 4px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.helium-menu .sound-preview svg {
+  width: 14px;
+  height: 14px;
+}
+
+.helium-menu .sound-preview path {
+  fill: currentColor;
+}
+
+.helium-menu .file .actions {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  flex-direction: row;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 10px;
+  background: rgb(var(--surface-dark), 0.85);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.helium-menu .file:hover .actions {
+  opacity: 1;
+}
+
+.helium-menu .file .actions .button {
+  padding: 0.2rem;
+}
+
+.helium-menu #delete-file:hover {
+  color: rgb(var(--danger));
+}
+
+.helium-menu .file .meta {
+  padding: 0.5rem 0.6rem 0.6rem;
+  gap: 0;
+}
+
+.helium-menu .file .meta input[type="text"] {
+  width: 100%;
+  height: 28px;
+  padding: 0 0.2rem;
+  background: transparent;
+  border-color: transparent;
+  font-family: inherit;
+  text-overflow: ellipsis;
+}
+
+.helium-menu .file .meta input[type="text"]:hover,
+.helium-menu .file .meta input[type="text"]:focus {
+  border-color: rgb(var(--border));
+}
+
+.helium-menu .drop-zone {
+  min-height: 150px;
+  border: 2px dashed rgb(var(--border));
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  font-size: 0.9em;
+  color: rgb(var(--text-inactive));
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.helium-menu .drop-zone:hover,
+.helium-menu .folder.dragover .drop-zone {
+  border-color: rgb(var(--accent));
+  color: rgb(var(--text));
+  background: rgb(var(--accent), 0.08);
+}
