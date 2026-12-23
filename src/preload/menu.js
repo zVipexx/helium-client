@@ -1,4 +1,4 @@
-const { ipcRenderer, clipboard, nativeImage } = require("electron");
+const { ipcRenderer, nativeImage, webUtils } = require("electron");
 const { default_settings } = require("../util/defaults.json")
 const { version } = require("../../package.json")
 const path = require("path");
@@ -29,6 +29,10 @@ const createMenu = () => {
 }
 
 // helpers
+
+const writeImage = (image) => navigator.clipboard.write([
+  new ClipboardItem({ "image/png": new Blob([image.toPNG()], { type: "image/png" }) })
+]);
 
 document.addEventListener("mouseup", (e) => {
   if (!document.querySelector(".helium-menu")) return;
@@ -197,7 +201,7 @@ const handleUpdateAvailable = (updateInfo) => {
               <span>Helium v${version} -> v${updateInfo?.version}</span>
               <span id="date">Released on: ${new Date(updateInfo?.releaseDate).toLocaleDateString()}</span>
             </div>
-            <div class="details">${(Array.isArray(updateInfo?.releaseNotes) ? updateInfo?.releaseNotes : String(updateInfo?.releaseNotes ?? "").split("\n")).map(l => l.trim().replace(/^[-*]\s+/, "")).filter(Boolean).map(l => `<div class="change">${l}</div>`).join("")}</div>
+            <div class="details">${(Array.isArray(updateInfo?.releaseNotes) ? updateInfo?.releaseNotes : String(updateInfo?.releaseNotes ?? "").split("\n")).map(l => l.replace(/<[^>]*>/g, "").trim().replace(/^[-*]\s+/, "")).filter(Boolean).map(l => `<div class="change">${l}</div>`).join("")}</div>
           </div>
         </div>
         <div class="wrapper spaced footer">
@@ -265,7 +269,7 @@ const handleHotkeys = () => {
 
       case settings.screenshot_keybind:
         const dataURL = await ipcRenderer.invoke("screenshot");
-        clipboard.writeImage(nativeImage.createFromDataURL(dataURL));
+        await writeImage(nativeImage.createFromDataURL(dataURL));
         document.dispatchEvent(new CustomEvent("custom-notification", { detail: { message: "Screenshot copied to clipboard!", icon: dataURL } }));
         break;
 
@@ -432,7 +436,7 @@ const handleButtons = () => {
 
       const cssDir = ipcRenderer.sendSync("get-css-path");
       const destPath = path.join(cssDir, file.name);
-      fs.copyFileSync(file.path, destPath);
+      fs.copyFileSync(webUtils.getPathForFile(file), destPath);
 
       addCSS(file.name);
       input.remove();
@@ -585,7 +589,7 @@ const handleButtons = () => {
           copy.addEventListener("click", () => {
             copy.textContent = "Copied!"
             copy.style.pointerEvents = "none";
-            clipboard.writeText(JSON.stringify(settings))
+            navigator.clipboard.writeText(JSON.stringify(settings))
             setTimeout(() => {
               copy.textContent = "Copy";
               copy.style.pointerEvents = "auto";
@@ -1440,10 +1444,10 @@ const addFolder = (name) => {
           <span class="description">Press Ctrl + C to copy</span>
         `
 
-        const copyImage = (e) => {
+        const copyImage = async (e) => {
           if (!modal.isConnected) return document.removeEventListener("keydown", copyImage);
           if (!e.ctrlKey || e.code !== "KeyC") return;
-          clipboard.writeImage(nativeImage.createFromPath(filePath));
+          await writeImage(nativeImage.createFromPath(filePath));
           document.dispatchEvent(new CustomEvent("custom-notification", { detail: { message: "Image copied to clipboard!", icon: encodeURI(filePath) } }));
         }
         document.addEventListener("keydown", copyImage);
@@ -1478,9 +1482,9 @@ const addFolder = (name) => {
 
       try {
         if (type === "text") {
-          clipboard.writeText(fs.readFileSync(filePath, "utf8"));
+          navigator.clipboard.writeText(fs.readFileSync(filePath, "utf8"));
         } else if (type === "image") {
-          clipboard.writeText(filePath);
+          navigator.clipboard.writeText(filePath);
         } else {
           alert("Cant copy this file type");
         }
@@ -1560,7 +1564,7 @@ const addFolder = (name) => {
     for (const file of files) {
       const destPath = path.join(folderPath, file.name);
       try {
-        fs.copyFileSync(file.path, destPath);
+        fs.copyFileSync(webUtils.getPathForFile(file), destPath);
         addFile(file.name);
       } catch (error) {
         console.error("Failed to copy dropped file:", error);
@@ -1632,7 +1636,7 @@ const addFolder = (name) => {
 
         for (const file of files) {
           const destPath = path.join(folderPath, file.name);
-          fs.copyFileSync(file.path, destPath);
+          fs.copyFileSync(webUtils.getPathForFile(file), destPath);
           addFile(file.name);
         }
 

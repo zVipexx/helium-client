@@ -170,6 +170,7 @@ const handleIngame = () => {
 
   const handleScriptTab = () => {
     if (killBarCont) {
+      console.log("added")
       new MutationObserver(() => {
         if (!ipcRenderer.sendSync("get-settings").colored_killfeed) return;
         killBarCont.querySelectorAll(".kill-bar-item").forEach((kill) => {

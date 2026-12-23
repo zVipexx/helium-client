@@ -50,8 +50,7 @@ const createWindow = () => {
   if (settings.auto_fullscreen) {
     gameWindow.once("ready-to-show", () => gameWindow.setFullScreen(true));
   }
-  gameWindow.webContents.on("new-window", (e, url) => {
-    e.preventDefault();
+  gameWindow.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url);
   });
   gameWindow.on("page-title-updated", (e) => e.preventDefault());

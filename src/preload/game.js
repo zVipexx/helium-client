@@ -16,6 +16,34 @@ const path = require("path");
 
 let settings = ipcRenderer.sendSync("get-settings");
 
+// fix frame pacing
+
+function paceFrames() {
+  const nativeRaf = window.requestAnimationFrame.bind(window);
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return;
+  const pixel = new Uint8Array(4);
+  let lastFrame;
+  let queued = false;
+
+  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.PIXEL_PACK_BUFFER, 4, gl.STREAM_READ);
+
+  window.requestAnimationFrame = (callback) =>
+    nativeRaf((time) => {
+      if (time !== lastFrame) {
+        lastFrame = time;
+        if (queued) gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, pixel);
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+        gl.flush();
+        queued = true;
+      }
+      callback(time);
+    });
+}
+
+paceFrames();
+
 // fix discord login
 if (location.hostname.endsWith("discord.com")) delete window.require;
 
@@ -67,7 +95,7 @@ const originalConsole = {
 //auto updater
 
 ipcRenderer.on("download-progress", (_, progress) => {
-  document.querySelector("#update-installing-modal .progress").style.background = `linear-gradient(90deg, rgb(var(--accent)) ${progress}%, transparent ${progress}%)`
+  document.querySelector("#update-installing-modal .progress").style.background = `linear-gradient(90deg, rgb(var(--accent)) ${progress.percent}%, transparent ${progress.percent}%)`
 })
 
 ipcRenderer.on("download-error", (_, error) => {

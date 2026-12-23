@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.1.4-beta",
+    "date": "//2026",
+    "changelogs": [
+      "Fixed visual update installer bugs",
+      "Upgraded electron version"
+    ]
+  },
+  {
     "version": "0.1.3-beta",
     "date": "18/12/2026",
     "changelogs": [
