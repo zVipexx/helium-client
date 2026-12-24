@@ -1,7 +1,7 @@
 const { ipcRenderer } = require("electron");
 
 const handleSettings = () => {
-  if (ipcRenderer.sendSync("get-settings").discord_rpc) ipcRenderer.send("set-state", "Changing their settings");
+  if (ipcRenderer.sendSync("get-settings").discord_rpc && !document.querySelector(".desktop-game-interface")) ipcRenderer.send("set-state", "Changing their settings");
 
 
   const applyTabChanges = () => {

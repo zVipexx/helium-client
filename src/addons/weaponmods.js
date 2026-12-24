@@ -80,20 +80,26 @@ const resolveVariation = (weaponId) => {
   return entry.variations[entry.selected] ?? entry.variations[Object.keys(entry.variations)[0]] ?? null;
 };
 
+const updateInspectScales = (weapons) => {
+  const placement = readPlacement();
+  for (const weaponId of Object.keys(weapons)) {
+    const p = placement[weaponId] || [];
+    weapons[weaponId].inspectScale = (toNumber(p[6], 1) + toNumber(p[7], 1) + toNumber(p[8], 1)) / 2;
+  }
+};
+
 const buildConfig = (settings) => {
   const weapons = {};
-  const placement = readPlacement();
 
   for (const weaponId of Object.keys(WEAPON_AXIS_MAP)) {
-    const p = placement[weaponId] || [];
     const variation = resolveVariation(weaponId);
 
     weapons[weaponId] = {
-      inspectScale: toNumber(p[6], 1) + toNumber(p[7], 1) + toNumber(p[8], 1),
       variation,
       duration: toNumber(variation?.duration, 0),
     };
   }
+  updateInspectScales(weapons);
 
   return {
     weapons,
@@ -269,6 +275,7 @@ const initWeaponMods = (settings) => {
     }
     if (inputName === config.keybind) {
       if (document.querySelector("input:focus") || document.querySelector("textarea:focus")) return;
+      updateInspectScales(config.weapons);
       inspectStart = performance.now();
       inspectingWeaponId = domWeaponId || null;
       e.preventDefault();
@@ -424,8 +431,8 @@ const initWeaponMods = (settings) => {
       matBuf[14] += oz;
 
       if (spinZ !== 0) applyZSpin(matBuf, spinZ);
-      if (spinX !== 0) applyXSpin(matBuf, spinX);
       if (spinY !== 0) applyYSpin(matBuf, spinY);
+      if (spinX !== 0) applyXSpin(matBuf, spinX);
 
       if (cfg.customColor) {
         if (pendingRestoreTex === undefined) {

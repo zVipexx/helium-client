@@ -20,29 +20,73 @@ let settings = ipcRenderer.sendSync("get-settings");
 
 function paceFrames() {
   const nativeRaf = window.requestAnimationFrame.bind(window);
+  const callbacks = new Map();
+  const { port1, port2 } = new MessageChannel();
+  let lastId = 0;
+  let scheduled = false;
+  let waiting = false;
+  let messageSentAt = 0;
+
   const gl = document.createElement("canvas").getContext("webgl2");
-  if (!gl) return;
   const pixel = new Uint8Array(4);
-  let lastFrame;
   let queued = false;
+  if (gl) {
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.PIXEL_PACK_BUFFER, 4, gl.STREAM_READ);
+  }
 
-  gl.bindBuffer(gl.PIXEL_PACK_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.PIXEL_PACK_BUFFER, 4, gl.STREAM_READ);
+  const waitForGpu = () => {
+    if (queued) gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, pixel);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, 0);
+    gl.flush();
+    queued = true;
+  };
 
-  window.requestAnimationFrame = (callback) =>
-    nativeRaf((time) => {
-      if (time !== lastFrame) {
-        lastFrame = time;
-        if (queued) gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, pixel);
-        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, 0);
-        gl.flush();
-        queued = true;
+  const runFrame = (time) => {
+    scheduled = false;
+    if (!messageSentAt) {
+      messageSentAt = performance.now();
+      port2.postMessage(null);
+    }
+    if (gl) waitForGpu();
+    for (const id of [...callbacks.keys()]) {
+      const callback = callbacks.get(id);
+      callbacks.delete(id);
+      try {
+        callback?.(time);
+      } catch (error) {
+        reportError(error);
       }
-      callback(time);
-    });
+    }
+  };
+
+  port1.onmessage = () => {
+    messageSentAt = 0;
+    if (!waiting) return;
+    waiting = false;
+    nativeRaf(runFrame);
+  };
+
+  window.requestAnimationFrame = (callback) => {
+    callbacks.set(++lastId, callback);
+    if (!scheduled) {
+      scheduled = true;
+      waiting = messageSentAt && performance.now() - messageSentAt > 8;
+      if (!waiting) nativeRaf(runFrame);
+    }
+    return lastId;
+  };
+  window.cancelAnimationFrame = (id) => callbacks.delete(id);
 }
 
 paceFrames();
+
+// force raw input
+
+const lockPointer = Element.prototype.requestPointerLock;
+Element.prototype.requestPointerLock = function () {
+  return lockPointer.call(this, { unadjustedMovement: true });
+};
 
 // fix discord login
 if (location.hostname.endsWith("discord.com")) delete window.require;
