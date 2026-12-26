@@ -688,7 +688,7 @@
     "gradient": {
       "rot": "90deg",
       "stops": [
-        "#FFB6C1 0%",
+        "#C2185B 0%",
         "#FFFFFF 100%"
       ]
     },
